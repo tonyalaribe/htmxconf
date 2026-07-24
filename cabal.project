@@ -1,0 +1,5 @@
+packages: .
+import: https://www.stackage.org/nightly-2026-06-01/cabal.config
+with-compiler: ghc-9.12.2
+-- lucid-htmx/lucid-hyperscript have stale upper bounds (same approach as talstack)
+allow-newer: lucid-htmx:*, lucid-hyperscript:*

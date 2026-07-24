@@ -1,0 +1,38 @@
+cabal-version: 3.0
+name: htmxconf
+version: 0.1.0.0
+build-type: Simple
+synopsis: Zero-JS Kahoot clone — htmx SSE + 2026 CSS
+
+executable htmxconf
+  main-is: Main.hs
+  hs-source-dirs: app
+  ghc-options: -threaded -Wall
+  default-language: GHC2024
+  default-extensions:
+    OverloadedStrings
+    OverloadedRecordDot
+    DuplicateRecordFields
+    NoFieldSelectors
+    BlockArguments
+    LambdaCase
+    DataKinds
+    DeriveAnyClass
+    QuasiQuotes
+  build-depends:
+    base,
+    bytestring,
+    commonmark,
+    containers,
+    http-api-data,
+    http-types,
+    lucid,
+    lucid-htmx,
+    lucid-hyperscript,
+    servant,
+    servant-server,
+    servant-lucid,
+    stm,
+    text,
+    wai,
+    warp

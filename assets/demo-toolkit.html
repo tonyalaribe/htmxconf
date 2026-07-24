@@ -1,0 +1,30 @@
+<!-- Paste into play.tailwindcss.com — toggle switch (peer) + data-status card (has-[[data-status=error]]) -->
+<div class="min-h-screen bg-gray-100 flex flex-col items-center justify-center gap-10 p-10 font-sans">
+
+  <!-- 1. Toggle switch: a checkbox IS the boolean, peer-checked: is the subscription -->
+  <label class="flex items-center gap-4 cursor-pointer select-none">
+    <input type="checkbox" class="peer sr-only">
+    <span class="relative h-7 w-12 rounded-full bg-gray-300 transition-colors
+                 peer-checked:bg-green-500
+                 after:absolute after:left-1 after:top-1 after:size-5
+                 after:rounded-full after:bg-white after:shadow after:transition-transform
+                 peer-checked:after:translate-x-5"></span>
+    <span class="text-gray-700 font-medium peer-checked:hidden">Notifications off</span>
+    <span class="text-gray-700 font-medium hidden peer-checked:inline">Notifications on</span>
+  </label>
+
+  <!-- 2. Attribute as state: flip data-status in devtools ("ok" -> "error") and watch the card react -->
+  <div data-status="ok"
+       class="w-full max-w-md rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-200 transition-all
+              data-[status=error]:ring-2 data-[status=error]:ring-red-500">
+    <div class="flex items-center justify-between">
+      <h3 class="font-semibold text-gray-900">Payment service</h3>
+      <span class="rounded-full px-3 py-1 text-sm font-medium
+                   bg-green-50 text-green-700
+                   in-data-[status=error]:bg-red-50 in-data-[status=error]:text-red-700
+                   after:content-['operational'] in-data-[status=error]:after:content-['degraded']"></span>
+    </div>
+    <p class="mt-2 text-sm text-gray-500">Styled entirely off the <code>data-status</code> attribute — edit it in devtools, no JS runs.</p>
+  </div>
+
+</div>
